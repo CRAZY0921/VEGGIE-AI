@@ -1,0 +1,5 @@
+ollama
+requests
+flask
+line-bot-sdk>=3.11
+python-dotenv
