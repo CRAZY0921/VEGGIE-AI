@@ -50,7 +50,9 @@ LINE Messaging API ──webhook──▶ ngrok ──▶ line_bot.py (Flask)
 |---|---|
 | `main.py` | 查價核心：理解問題、抓資料、計算價格、組合回覆。可單獨在終端機執行 |
 | `line_bot.py` | LINE 入口：接收 webhook、呼叫 `main.py`、回覆訊息 |
-| `start_bot.bat` | Windows：一鍵啟動機器人和 ngrok |
+| `start_bot.bat` | Windows：在背景啟動機器人和 ngrok（不開視窗，紀錄寫在 `logs/`） |
+| `stop_bot.bat` | Windows：停止背景執行的機器人和 ngrok |
+| `status_bot.bat` | Windows：查看機器人是否在執行，以及最近的紀錄 |
 | `setup_ubuntu.sh` | Ubuntu：一鍵安裝並設定成開機自動啟動的系統服務 |
 | `test_api.py` | 測試農業部 API 連線 |
 
@@ -79,6 +81,8 @@ ngrok http --domain=你的網域.ngrok-free.dev 5000
 ```
 
 在 LINE Developers 的 Messaging API 設定中，將 Webhook URL 設為 `https://你的網域.ngrok-free.dev/callback`，並開啟 Use webhook。
+
+Windows 也可以直接點兩下 `start_bot.bat` 在背景啟動（ngrok 網域寫在 `start_bot.ps1` 裡）；Ubuntu 執行 `bash setup_ubuntu.sh` 會設定成開機自動啟動的系統服務。
 
 只想在終端機測試、不接 LINE 的話：
 
